@@ -11,7 +11,7 @@ const DetailProduct = () => {
   const [product, setProduct] = useState({})
 
   useEffect(() => {
-    axios.get('https://fakestoreapi.com/products/${id}').then((resp) => {
+    axios.get(`https://fakestoreapi.com/products/${id}`).then((resp) => {
     setProduct(resp.data)
   })
   }, [])
@@ -22,6 +22,9 @@ const DetailProduct = () => {
       <div className="row">
         <div className="col-12">
           <h1>{product.title}</h1>
+          <img src={product.image} alt={product.title} />
+          <p>{product.description}</p>
+          <span>{product.price}</span>
         </div>
       </div>
     </div>
