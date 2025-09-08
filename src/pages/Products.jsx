@@ -1,6 +1,7 @@
 import Navbar from "../components/Navbar"
 import axios from "axios"
 import { useEffect, useState } from "react"
+import { Link } from "react-router-dom"
 
 const Products = () => {
 
@@ -28,7 +29,7 @@ const Products = () => {
                     <div className="card h-100">
                       <img src={image} className="card-img-top" alt={title} />
                       <div className="card-body">
-                        <h5 className="card-title">{title}</h5>
+                        <Link to={`./${id}`}><h5 className="card-title">{title}</h5></Link>
                         <p className="card-text">{price} €</p>
                         <p className="card-text text-muted">{description?.substring(0, 50)}...</p>
                       </div>
